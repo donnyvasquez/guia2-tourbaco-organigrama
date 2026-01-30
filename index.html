@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizational Chart | Guía2Teatro</title>
+    <style>
+        :root {
+            --color-rojo: #e60000;
+            --color-negro: #111111;
+            --color-gris-oscuro: #333333;
+            --color-blanco: #ffffff;
+            --color-fondo: #f8f9fa;
+            --transicion: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-fondo);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--color-negro);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 4px;
+            background-color: var(--color-rojo);
+        }
+
+        /* Org Chart Structure */
+        .tree-container {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+            padding-bottom: 50px;
+        }
+
+        .tree {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tree ul {
+            padding-top: 20px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .tree li {
+            text-align: center;
+            list-style-type: none;
+            position: relative;
+            padding: 20px 10px 0 10px;
+            transition: var(--transicion);
+        }
+
+        /* Connecting lines */
+        .tree li::before, .tree li::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 50%;
+            border-top: 2px solid #ccc;
+            width: 50%;
+            height: 20px;
+        }
+
+        .tree li::after {
+            right: auto;
+            left: 50%;
+            border-left: 2px solid #ccc;
+        }
+
+        .tree li:only-child::after, .tree li:only-child::before {
+            display: none;
+        }
+
+        .tree li:only-child {
+            padding-top: 0;
+        }
+
+        .tree li:first-child::before, .tree li:last-child::after {
+            border: 0 none;
+        }
+
+        .tree li:last-child::before {
+            border-right: 2px solid #ccc;
+            border-radius: 0 5px 0 0;
+        }
+
+        .tree li:first-child::after {
+            border-radius: 5px 0 0 0;
+        }
+
+        .tree ul ul::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            border-left: 2px solid #ccc;
+            width: 0;
+            height: 20px;
+        }
+
+        /* Nodes */
+        .node {
+            background: var(--color-blanco);
+            border: 1px solid #ddd;
+            padding: 15px 20px;
+            display: inline-block;
+            border-radius: 8px;
+            min-width: 180px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: var(--transicion);
+            position: relative;
+            cursor: default;
+        }
+
+        .node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(230, 0, 0, 0.15);
+            border-color: var(--color-rojo);
+        }
+
+        .node-title {
+            font-weight: 800;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .node-subtitle {
+            font-size: 0.75rem;
+            color: #666;
+            display: block;
+        }
+
+        /* Level Styles */
+        .level-1 {
+            background-color: var(--color-negro);
+            color: var(--color-blanco);
+            border: 2px solid var(--color-rojo);
+            padding: 25px 35px;
+        }
+
+        .level-1 .node-subtitle {
+            color: var(--color-rojo);
+            font-weight: bold;
+        }
+
+        .level-staff {
+            border: 2px dashed var(--color-rojo);
+            margin-bottom: 20px;
+            background: #fffafa;
+        }
+
+        .level-staff .node-title {
+            color: var(--color-rojo);
+        }
+
+        .level-dept {
+            border-top: 5px solid var(--color-rojo);
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--color-rojo);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            margin-bottom: 8px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 900px) {
+            .tree ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            .tree li {
+                padding: 20px 0 0 0;
+            }
+            .tree li::before, .tree li::after, .tree ul ul::before {
+                display: none;
+            }
+            .node {
+                width: 250px;
+            }
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 0.8rem;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Organizational Chart</h1>
+        <p>Strategic structure for tourism and theatrical development</p>
+    </div>
+
+    <div class="tree-container">
+        <div class="tree">
+            <ul>
+                <li>
+                    <div class="node level-1">
+                        <span class="node-title">General Management</span>
+                        <span class="node-subtitle">Project Direction</span>
+                    </div>
+                    
+                    <ul>
+                        <!-- Staff / Advisory -->
+                        <li>
+                            <div class="node level-staff">
+                                <span class="node-title">Advisory / Consultancy</span>
+                                <span class="node-subtitle">Legal & Financial</span>
+                            </div>
+                            
+                            <ul>
+                                <!-- Operational Departments -->
+                                <li>
+                                    <div class="node level-dept">
+                                        <span class="badge">Dept. 1</span>
+                                        <span class="node-title">Project Management</span>
+                                        <span class="node-subtitle">Planning & Budgeting</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="node level-dept">
+                                        <span class="badge">Dept. 2</span>
+                                        <span class="node-title">Routes & Product</span>
+                                        <span class="node-subtitle">Itineraries & Experience</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="node level-dept">
+                                        <span class="badge">Dept. 3</span>
+                                        <span class="node-title">Design & Marketing</span>
+                                        <span class="node-subtitle">Branding & Advertising</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="node level-dept">
+                                        <span class="badge">Dept. 4</span>
+                                        <span class="node-title">Tech Media</span>
+                                        <span class="node-subtitle">Web, Bookings & IT</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="node level-dept">
+                                        <span class="badge">Dept. 5</span>
+                                        <span class="node-title">Human Talent</span>
+                                        <span class="node-subtitle">Guide Training & HR</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        &copy; 2025 Guía2Teatro - Organizational Structure Proposal
+    </div>
+
+</body>
+</html>
